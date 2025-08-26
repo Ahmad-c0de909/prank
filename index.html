@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>😏</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 2em;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="message">Tap anywhere 😏</div>
+
+  <audio id="prankSound" src="moan.mp3"></audio>
+
+  <script>
+    const sound = document.getElementById("prankSound");
+    const message = document.getElementById("message");
+    let playCount = 0;
+
+    async function goFullscreen() {
+      if (document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen();
+      }
+    }
+
+    function startPrank() {
+      // Hide message
+      message.style.display = "none";
+
+      // Try fullscreen
+      goFullscreen();
+
+      // Play up to 3 times
+      playCount++;
+      sound.volume = 1;
+      sound.play();
+
+      sound.onended = () => {
+        if (playCount < 3) {
+          playCount++;
+          sound.play();
+        }
+      };
+    }
+
+    document.body.addEventListener("click", startPrank, { once: true });
+  </script>
+</body>
+</html>
